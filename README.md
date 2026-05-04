@@ -1,48 +1,45 @@
 # Test Automation UI - Assignment 1
 
-This project contains the Playwright automation script and manual test case file for ITPM Assignment 1 Option 2.
+This project contains the Playwright automation script and manual test cases for ITPM Assignment 1 Option 2.
 
-## Files included
+## Files Included
 
 - `image_preview_test.py` - Playwright automation script for preview verification
-- `execution_results.csv` - Automated execution results output
-- `Manual Test Cases for Option 2.xlsx` - Manual test case template completed for all required scenarios
-- `results/preview_pass.png` - Screenshot saved by the automation script
+- `execution_results.csv` - Automated test execution results
+- `Manual Test Cases for Option 2.xlsx` - Completed manual test cases for all 35 scenarios
+- `results/preview_pass.png` - Screenshot captured by the automation script
 - `sample.png` - Default PNG file used by the automation script
-- `Automation Steps - Option 2.pdf` - Automation instructions
-- `Assignment 1 - Option 2 - For students not familiar with Sinhala.pdf` - Assignment brief
 
 ## Setup
 
-1. Open PowerShell in the project folder:
-   ```powershell
-   cd "C:\Users\Almeda\Desktop\Y3 S2\ITPM\Assignment 1\test_automation_ui"
-   ```
+1. Make sure Python 3.11 or 3.12 is installed on your machine
 
-2. Activate the virtual environment:
-   ```powershell
-   & .\.venv\Scripts\Activate.ps1
-   ```
+2. Open Command Prompt and navigate to the project folder:
+```powershell
+   cd path\to\test_automation_ui
+```
 
-3. Install required packages if needed:
-   ```powershell
+3. Install required packages:
+```powershell
    python -m pip install -U pip
    python -m pip install playwright openpyxl
    python -m playwright install chromium
-   ```
-
-## Run the automated test
-
-```powershell
-python image_preview_test.py
 ```
 
-## Expected results
+## Run the Automated Test
 
-- `execution_results.csv` should contain one header row and one automated result row
-- `results/preview_pass.png` should be created showing the preview upload page
+```powershell
+python image_preview_test.py --url "https://www.pixelssuite.com/convert-to-png" --slow-mo-ms 2000
+```
+
+## Expected Results
+
+- `execution_results.csv` will contain one header row and one result row showing PASS
+- `results/preview_pass.png` will be created showing a screenshot of the preview page
 
 ## Notes
 
-- The script uploads `sample.png` to the configured URL and verifies the preview appears
-- The assignment requires one automated scenario and the remaining test cases documented manually in the Excel file
+- The script uploads `sample.png` to the Image Format Conversion page on pixelssuite.com
+- It checks whether an image preview appears after upload
+- The result is saved automatically to `execution_results.csv`
+- The remaining 35 test cases are documented manually in the Excel file
